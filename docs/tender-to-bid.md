@@ -1167,9 +1167,14 @@ Tested on ms_dev on 26 Nov 2026, on OPP-262866, after the client's addendum adde
 
 ### An opportunity with no tender BOQ: the first BOQ from the client's file
 
-When an opportunity has no BOQ (no tender, or a tender without a BOQ), its first BOQ comes from the client's files. A
-tender without a BOQ leaves an empty **Rev 0** at conversion; it does not stop the client's BOQ file from becoming the
-first BOQ (Opportunities 2.61.1), and the bid cycle shows *Rev 0 has no lines yet* until then:
+When an opportunity has no BOQ (no tender, or a tender without a BOQ), its first BOQ comes from the client's files.
+Converting a tender that has no BOQ creates no BOQ revision (Opportunities 2.61.3); the bid cycle shows *no BOQ revision
+yet*, and the tender study (stage 2) goes on while the BOQ, pricing and submission stages wait.
+
+In a supply tender the client's **RFQ is the BOQ**: its items, quantities and blank prices. While the opportunity has no
+BOQ line, an RFQ file is read like a BOQ file and its items become the first BOQ, to review (TenderOps 2.88.2). After that,
+only BOQ and addendum files change the BOQ. An opportunity converted earlier may show an empty **Rev 0**
+(*Rev 0 has no lines yet*); it does not stop the client's file from becoming the first BOQ.
 
 - When a client file typed BOQ arrives, the AI reads it. If the file gives the whole BOQ, its lines become the
   opportunity's BOQ as **Rev 0**, to review in **Approvals**. A file that lists only changes does not start a BOQ.
