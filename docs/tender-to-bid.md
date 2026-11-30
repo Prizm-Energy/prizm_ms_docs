@@ -660,6 +660,19 @@ fails does not stop the others:
 - once every file is filed, the required full reads are signed off as the automation account when **Coverage sign-off** is
   **Auto**; on **Manual** a person signs them off on the coverage tree.
 
+To start the Documents steps on a new opportunity:
+1. Open **Virtual Tendering Team → Storage Box**. A new opportunity is still on SharePoint: select **Move to Storage Box**
+   and confirm (once per opportunity).
+2. Upload the tender files with **Upload** in the files panel under the tree, or with the upload button of the
+   **11 - Triage** row. Every file lands in **11 - Triage**; the **Private** row uploads to your own private folder.
+3. Leave the rest to the cycle. Check the result in the tree: each file shows the folder the AI proposed and, on Auto, its
+   copy in that folder.
+
+The AI decides the folder by **who made the file**: what the customer sent (RFQ, specification, BOQ to price, terms,
+criteria) goes to **01 - Customer Documents**; our own files and our suppliers' go to **02 - Internal Technical** or
+**03 - Internal Commercial** (TenderOps 2.88.1). If a file lands in the wrong folder, file it again by hand from the tree.
+Excel files reach the AI with their text, not only their numbers (AI Gateway 1.14.2).
+
 The other steps are still done where they are done today (the stage tabs, Approvals, the BOQ and WBS tabs, the RFQ module,
 the bid pack); the cycle watches them. The cycle is checked every minute. The settings are in **Opportunities → Settings →
 TenderOps → Automation**: the two Auto/Manual settings above, and how many bid cycles and jobs one check handles
@@ -1154,7 +1167,9 @@ Tested on ms_dev on 26 Nov 2026, on OPP-262866, after the client's addendum adde
 
 ### An opportunity with no tender BOQ: the first BOQ from the client's file
 
-When an opportunity has no BOQ (no tender, or a tender without a BOQ), its first BOQ comes from the client's files:
+When an opportunity has no BOQ (no tender, or a tender without a BOQ), its first BOQ comes from the client's files. A
+tender without a BOQ leaves an empty **Rev 0** at conversion; it does not stop the client's BOQ file from becoming the
+first BOQ (Opportunities 2.61.1), and the bid cycle shows *Rev 0 has no lines yet* until then:
 
 - When a client file typed BOQ arrives, the AI reads it. If the file gives the whole BOQ, its lines become the
   opportunity's BOQ as **Rev 0**, to review in **Approvals**. A file that lists only changes does not start a BOQ.
