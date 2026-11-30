@@ -842,8 +842,11 @@ The cost and the price of the bid are built on the opportunity's **WBS-CBS** tab
 
 1. **WBS & CBS from the tender.** On the TenderOps **Stages** tab, the **WBS & CBS** step (after Technical) asks the AI
    to propose the work breakdown, the cost code (CBS) of each work package and the link of each BOQ line to its work
-   packages, from the tender analysis. You review the proposal, change what is wrong and apply it. Nothing is applied
-   without a person.
+   packages, from the tender analysis. The setting **AI WBS approval** (**Opportunities → Settings → TenderOps → AI
+   review**, TenderOps 2.87.0) decides who applies it:
+   - **Auto** (the default): the system applies an automatic proposal on its own when none of its checks failed. A
+     proposal with a failed check, or one asked for by a person, waits for you.
+   - **Manual**: you review every proposal, change what is wrong and apply it.
 2. **Resources.** On **Resources**, each work package gets its lines: labour, material, plant or subcontract, each with
    a quantity and a rate. Material comes only from approved catalogue items. The rate can come from the latest valid
    winning quotation of that item. For material lines with no valid price:
