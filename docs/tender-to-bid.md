@@ -624,8 +624,9 @@ settings* can change the stage owners; everyone else sees them.
 
 ### Follow the bid cycle
 
-Every opportunity converted from a tender has a **bid cycle**: the steps of the bid, from the conversion of the tender to
-the submission, and where each one stands (Opportunities 2.60.0, TenderOps 2.86.0; Supply opportunities first). Open the
+Every **Supply** opportunity converted from a tender has a **bid cycle**: the steps of the bid, from the conversion of the
+tender to the submission, and where each one stands (Opportunities 2.60.0, TenderOps 2.86.0). Install and Supply & Install
+opportunities have no bid cycle for now (Opportunities 2.61.0). Open the
 opportunity, then **Virtual Tendering Team → Run → Bid cycle**. (**Run** now has two tabs inside it: **Run**, the run as
 before, and **Bid cycle**.)
 
@@ -650,8 +651,19 @@ an input changes (a new BOQ revision, for example), the steps that used it show 
 The WBS and the CBS are built together by one AI run: every work package gets a CBS cost code. After they are approved, the
 step *Every work package has a CBS cost code* checks it; the cost snapshot waits for that check.
 
-In this first release the bid cycle only **watches**: each step is still done where it is done today (the stage tabs,
-Approvals, the BOQ and WBS tabs, the RFQ module, the bid pack). The cycle is checked again every few minutes.
+The bid cycle **does the Documents steps itself** (Opportunities 2.61.0, TenderOps 2.88.0), one job per file, so one file that
+fails does not stop the others:
+- each file that arrives in **11 - Triage** is sent for AI classification;
+- each classified file is filed into the folder the AI proposed, when **Filing of an AI-classified file** is **Auto**; on
+  **Manual**, Document Control sends the proposals for approval as before;
+- the document register is made again when files arrive or change;
+- once every file is filed, the required full reads are signed off as the automation account when **Coverage sign-off** is
+  **Auto**; on **Manual** a person signs them off on the coverage tree.
+
+The other steps are still done where they are done today (the stage tabs, Approvals, the BOQ and WBS tabs, the RFQ module,
+the bid pack); the cycle watches them. The cycle is checked every minute. The settings are in **Opportunities → Settings →
+TenderOps → Automation**: the two Auto/Manual settings above, and how many bid cycles and jobs one check handles
+(0 = no limit).
 
 ### Keep track of the tender documents
 
