@@ -579,15 +579,17 @@ The request appears under **Preparations**, registered as a draft in Project QMS
 **Where:** **Preparations** → **Record inspected scope**.
 
 1. Enter the inspected scope and the acceptance criterion that was checked (for example the required blast profile or coating thickness), the record number, the observed date (not in the future), the signatory and the organisation, with optional notes.
-2. Choose the outcome (**Accepted scope** or **Rejected**) and attach the signed IR as a PDF (up to 10 MB) or give its company SharePoint link. The system keeps its fingerprint.
+2. Choose the outcome (**Accepted scope** or **Rejected**) and attach the signed IR as a PDF (up to 10 MB) or give its company SharePoint link. The system keeps its SHA-256 fingerprint.
 
 The result appears under **Outcomes** as **"Awaiting independent review"**. A different, authorised reviewer must make that decision — the person who recorded it cannot.
 
 ### 16.3 Review the result (independent reviewer)
 
-**Where:** **Outcomes** → **Review** link at the end of the Action column.
+**Where:** **Outcomes** → **Review result** link at the end of the Action column.
 
 The reviewer chooses **Verify** or **Reject**, writes a reason and submits. Verify confirms the record as correct; Reject sends it back with a reason (for example a wrong signatory or a missing test sheet). A verified result can later be revoked, with a reason.
+
+On narrow screens, the **Review result** link can be hidden at the right end of the Action cell — widen the column or scroll the grid to reach it.
 
 A Rejected outcome can still be Verified — verifying means the record itself is correct, not that the inspected work passed.
 
