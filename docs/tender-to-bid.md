@@ -969,6 +969,34 @@ and Power Plus Cables), and the comparison picked the lowest of each item.
 
     ![Priced items grouped by supplier](./tender-to-bid/img/priced-05-by-supplier.jpg)
 
+### The Price List: each BOQ item from its company items
+
+The opportunity's **WBS-CBS → Price List** tab shows how each BOQ item's price is made (prizm_project 1.200.0, not yet
+released). It is read only. Tested locally on 1 Dec 2026 on OPP-262866.
+
+1. Under each BOQ item are its **company items**: the resource lines of the work packages linked to it, at the link
+   share, and one **Indirect cost** row. A company item opens its Materials page. A direct line with no company item
+   shows **No company item**.
+
+    ![BOQ item 1.1 with its company items](./tender-to-bid/img/price-list-01-items.jpg)
+
+2. Every row has **Unit price**, **Unit markup**, **Unit total**, **Cost**, **Markup** and **Total**. The markup comes
+   from the BOQ item's margin in the approved price revision: the opportunity's target margin, or the company default in
+   TenderOps settings. A 12% margin on price is a markup of 12 ÷ 88 on cost: 85.00 + 11.59 = 96.59. The rows of a BOQ
+   item add up to its sell price. **Total (bid currency)** uses the revision's exchange rate.
+
+    ![Markup, Total and the bid-currency total](./tender-to-bid/img/price-list-02-totals.jpg)
+
+3. A yellow line warns when the resource lines changed after the cost snapshot: take a new snapshot and price again.
+   The **Status** column names what a BOQ item still needs: a price, a company item, or an approved price.
+
+**Labour is a company item.** On **Resources**, a labour line is picked from the approved company items of a manpower
+category (for example Labor - PRIZM, Outsource manpower), as in the budget and the resource request. Job positions
+stay for the bid team's time.
+
+**Every direct line needs a company item.** The cost snapshot refuses a labour, material, plant or subcontract line
+with no company item (check **C8**). If the item does not exist, add it in Materials and have it approved.
+
 ### Approve and submit the bid (bid pack)
 
 On the TenderOps **Bid pack** tab, the offer is put together, approved and submitted.
