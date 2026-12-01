@@ -1171,17 +1171,24 @@ When an opportunity has no BOQ (no tender, or a tender without a BOQ), its first
 Converting a tender that has no BOQ creates no BOQ revision (Opportunities 2.61.3); the bid cycle shows *no BOQ revision
 yet*, and the tender study (stage 2) goes on while the BOQ, pricing and submission stages wait.
 
-In a supply tender the client's **RFQ is the BOQ**: its items, quantities and blank prices. While the opportunity has no
-BOQ line, an RFQ file is read like a BOQ file and its items become the first BOQ, to review (TenderOps 2.88.2). After that,
-only BOQ and addendum files change the BOQ. An opportunity converted earlier may show an empty **Rev 0**
-(*Rev 0 has no lines yet*); it does not stop the client's file from becoming the first BOQ.
+The first BOQ is built in a **draft BOQ** from **all** the customer's files (BOQ, RFQ, specification...), one file at a
+time, so nothing reaches the catalogue until the files agree (TenderOps 2.91.0, Opportunities 2.63.0). The bid cycle does
+it after the Documents steps, and the hourly BOQ pass does it too.
 
-- When a client file typed BOQ arrives, the AI reads it. If the file gives the whole BOQ, its lines become the
-  opportunity's BOQ as **Rev 0**, to review in **Approvals**. A file that lists only changes does not start a BOQ.
-- The currency is the one the file states, otherwise the customer's currency. If neither is known, the file waits for
+- Each customer file is read by the AI against the draft so far. A **new** item is added. An item already in the draft
+  is not added again: the file is added to its **Customer files**.
+- When two files disagree about an item (another quantity or unit), or a file leaves it unclear, the item keeps its
+  first value and is marked **Files disagree** or **Unclear** under **To check**. An **RFI draft** asks the customer,
+  one per item, on the **RFIs** tab. Review it and send it yourself; nothing is sent on its own.
+- See it on the opportunity's **BOQ** tab → **Draft BOQ**: each item once, its customer files, what to check and the RFI.
+  The line above says how many files are read, how many items, how many to check and how many RFI drafts.
+- When every customer file is read, the draft becomes the opportunity's BOQ as **Rev 0**, to review in **Approvals**. Its
+  note lists the files and the items to check with their RFI numbers. A file that failed or needs a person holds it.
+- The currency is the one the files state, otherwise the customer's currency. If neither is known, the draft waits for
   a person.
-- While the BOQ is empty, the BOQ tab lists every client file with **Read BOQ from this file**, for a BOQ that came
-  under another type.
+- **Read BOQ from this file** still applies one file by itself as the first BOQ, for a person who wants that.
+- After Rev 0, only BOQ and addendum files change the BOQ, read as changes. An opportunity converted earlier may show an
+  empty **Rev 0** (*Rev 0 has no lines yet*); it does not stop the first BOQ.
 - If the review is rejected, its lines are hidden and the next BOQ file can start the BOQ again. Later files are read
   as changes, as above.
 - Each BOQ line is linked to its item in the catalogue: an item that already exists is used, otherwise a new client
