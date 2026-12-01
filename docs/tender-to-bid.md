@@ -1002,6 +1002,105 @@ is approved. Items the AI asks for go through the same checks; when Resource Man
 exists, no commodity was found), the **Resources** tab says so under the totals. Older lines without an item still
 block the cost snapshot (check **C8**) until an item is picked.
 
+### Step by step: price a bid, from BOQ mapping to the Price List
+
+This example was tested on ms_dev on 1 Dec 2026, on opportunity OPP-262866 (TANA filter spares, 7 BOQ items TBI-1 to
+TBI-7). The rate of its material line was entered by hand as a test price, not taken from a supplier quotation. The red
+numbers on each picture match the list under it.
+
+**1. Map the BOQ items to the work package.** On **WBS-CBS → WBS**, open **BOQ Mapping** for the work package (here
+**1.1 TANA spare filters**).
+
+![BOQ Mapping: Available BOQ Items and the Map button](./tender-to-bid/img/pricing-loop-01-available.jpg)
+
+1. **Available BOQ Items** lists the BOQ items you can link.
+2. Each row is one BOQ item, with its quantity.
+3. Click **Map** to link the item to this work package.
+
+![BOQ Mapping: the Mapped to This WBS Element tab](./tender-to-bid/img/pricing-loop-02-mapped.jpg)
+
+1. Open **Mapped to This WBS Element** to check what is linked.
+2. TBI-6 and TBI-7 are now in the list with the others.
+3. The count shows **1 to 7 of 7**: all seven BOQ items are mapped. The red bin removes a link.
+
+Click **Close**.
+
+**2. Check the cost and take a snapshot.** Open **Cost accounts**.
+
+![Cost accounts: Checks and Take snapshot](./tender-to-bid/img/pricing-loop-03-checks.jpg)
+
+1. The **Cost accounts** tab.
+2. The summary line: the total cost, the work packages costed, **BOQ lines linked 7 of 7** and **failed checks: 0**.
+3. Choose **Checks** in this list to see every check.
+4. **Every check passes.** If a check fails, its row says what to fix, for example a resource line with no company
+   item (check C8): pick the item on **Resources**, then come back.
+5. Click **Take snapshot**.
+
+![The new cost snapshot](./tender-to-bid/img/pricing-loop-04-snapshot.jpg)
+
+1. **Cost snapshot 2** opens, marked **Current**.
+2. Its total: **10,195.76**, 2 of 5 work packages costed, 7 of 7 BOQ lines linked.
+3. The cost by work package and CBS code: 00.3 Bid costs (B10) 195.76 and 1.1 TANA spare filters (M) 10,000.00.
+
+**3. Draft the price and submit it.** Go back to the opportunity and open **Pricing**. Click **Draft price revision**.
+
+![The draft price revision](./tender-to-bid/img/pricing-loop-05-draft.jpg)
+
+1. **Price revision 2**, in **Draft**.
+2. **Cost 10,195.76 AED · Sell 11,837.05 SAR · Margin 12% · Floor 8%.** The sell price is in the BOQ currency (SAR) at
+   the rate shown on the next line (1 SAR = 0.9788 AED, from the rate log).
+3. **Every line is at or above the floor.**
+4. To change the margin of every line, type it in **Margin %** and click **Apply to all lines**. You can also change
+   one line in the grid.
+5. Click **Submit**.
+
+![The price revision after Submit](./tender-to-bid/img/pricing-loop-06-approved.jpg)
+
+1. No line was under the floor, so the price is **Approved** at once, with no approval step.
+2. **Sent to TenderOps for the proposal**, with the date and time.
+
+If a line is under the floor or at a loss, Submit sends the revision to **Approvals** instead. See "Step by step:
+approve a price revision" below.
+
+**4. Read the Price List.** Open **Price List**.
+
+![Price List: BOQ items, company items and GL account](./tender-to-bid/img/pricing-loop-07-price-list.jpg)
+
+1. The **Price List** tab.
+2. The figures come from **Cost snapshot 2** and **Approved price revision 2**, in SAR.
+3. A BOQ item (TBI-1), with its quantity and unit.
+4. Under it, its company item: the resource line of work package 1.1, at the map share. Click it to open the item.
+5. Its **Indirect cost** row: its share of the bid costs (B10).
+6. **GL account**: the QuickBooks account of the row's CBS code. The name shows in red when the CBS code has no GL
+   account; set one on the CBS codes page.
+
+Scroll right.
+
+![Price List: Markup, Total and the totals row](./tender-to-bid/img/pricing-loop-08-markup-total.jpg)
+
+1. **Markup**: the margin of the approved revision, turned into an amount on cost.
+2. **Total**: cost plus markup, in the base currency.
+3. **Total (bid currency)**: the total at the revision's exchange rate.
+4. The top row adds up every BOQ item: cost 10,195.76, markup 1,390.34, total 11,586.10, total in the bid currency
+   11,837.05.
+5. **Price source** (here **Entered by hand**) and **Status** (**Priced**).
+
+![Bid totals under the Price List](./tender-to-bid/img/pricing-loop-09-bid-totals.jpg)
+
+1. **Bid totals** under the grid. **Total (bid currency) 11,837.05 SAR** is the same as the sell price of price
+   revision 2. When the two are not equal, the **Status** column says why.
+
+**5. A direct line needs a company item.** On **Resources**, click the pencil of a line (or **Add resource line**).
+
+![The resource form: company item and the Resource Manager link](./tender-to-bid/img/pricing-loop-10-resource-form.jpg)
+
+1. **Type**: labour, material, plant and subcontract are direct lines.
+2. **Company item**: a direct line is saved only with an approved company item (formatted and classified; for labour,
+   an item of a manpower category). Search the catalogue, then pick it in the list.
+3. **Not in the list? Add it in Resource Manager** opens Resource Manager's **Add New Item** in a new tab. Pick the item
+   here once its classification is approved.
+4. **Price from**: where the rate comes from. Here it was entered by hand.
+
 ### Approve and submit the bid (bid pack)
 
 On the TenderOps **Bid pack** tab, the offer is put together, approved and submitted.
