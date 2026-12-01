@@ -994,8 +994,13 @@ released). It is read only. Tested locally on 1 Dec 2026 on OPP-262866.
 category (for example Labor - PRIZM, Outsource manpower), as in the budget and the resource request. Job positions
 stay for the bid team's time.
 
-**Every direct line needs a company item.** The cost snapshot refuses a labour, material, plant or subcontract line
-with no company item (check **C8**). If the item does not exist, add it in Materials and have it approved.
+**Every direct line needs a company item** (prizm_project 1.201.0, TenderOps 2.93.0, not yet released). A labour,
+material, plant or subcontract line cannot be saved without an approved company item. If it is not in the list, use
+**Add it in Resource Manager** under the item field: Resource Manager's **Add New Item** cleans the item, checks it is
+one single item, sets its unit and specifications and suggests its UNSPSC commodity. Pick it once its classification
+is approved. Items the AI asks for go through the same checks; when Resource Manager needs a person (a similar item
+exists, no commodity was found), the **Resources** tab says so under the totals. Older lines without an item still
+block the cost snapshot (check **C8**) until an item is picked.
 
 ### Approve and submit the bid (bid pack)
 
