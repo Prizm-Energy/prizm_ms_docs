@@ -1380,6 +1380,95 @@ wait*، تظهر بلغتك.
   الذي يفشل يُعاد مرة واحدة ويُذكر في نتيجة المرحلة، ثم تدمج المرحلة نتائج الملفات. الملف الذي قُرئ قبل ذلك بنفس
   البرومبت والموديل لا يُرسل مرة أخرى، وتكلفة كل ملف تظهر في الـ AI Gateway.
 
+### خطوة بخطوة: مناقصة مضافة يدوياً، من النقطة 0 إلى الملخص التنفيذي
+
+جُرّب هذا المثال على ms_dev في 4 ديسمبر 2026 على مناقصة اعتماد 261139012407 (توريد Mechanical Seal لمنظومة إنتاج
+الشعيبة، الهيئة السعودية للمياه)، والفرصة OPP-262869. الكراسة والمواصفات والشروط التجارية وجدول الكميات **ملفات
+تجريبية** عُملت للتجربة ومكتوب عليها TEST DOCUMENT؛ فالكراسة الحقيقية موجودة في اعتماد فقط بعد شرائها. الأرقام الحمراء
+في كل صورة تطابق القائمة تحتها.
+
+**1. أضف المناقصة يدوياً.** افتح **Tenders ← Tenders** واختر إضافة مناقصة.
+
+![Add Tender: الحقول معبّأة من صفحة اعتماد](./tender-to-bid/img/manual-tender-01-add.jpg)
+
+1. **Tender Number**: رقم المناقصة في اعتماد.
+2. **Tender Description**: اسم المناقصة كما في اعتماد.
+3. **Floating Date** و **Closing Date**.
+4. **Purchase Link**: صفحة المناقصة في اعتماد.
+5. عبّئ صف **Offer Title** واحداً على الأقل (هنا اسم الشركة): المناقصة تُحفظ مع صفوف العروض.
+6. اضغط **Save**.
+
+**2. حوّل المناقصة إلى فرصة Supply.** افتح المناقصة وتبويب **Convert**.
+
+![Convert To Opportunity مع Job Type Supply](./tender-to-bid/img/manual-tender-02-convert.jpg)
+
+1. تبويب **Convert**.
+2. **Opportunity Code** يعطيه النظام.
+3. اختر **Responsible Employee** و **Field** و **Job Type: Supply**. فرصة Supply وحدها تحصل على دورة عرض.
+4. اضغط **Convert**. المناقصة تُحوَّل مرة واحدة: الضغطة الثانية تقول إنها موجودة في الفرص.
+
+**3. دورة العرض جاهزة.** افتح الفرصة ثم **Virtual Tendering Team ← Run ← Bid cycle**.
+
+![دورة العرض للفرصة الجديدة](./tender-to-bid/img/manual-tender-03-bid-cycle.jpg)
+
+1. تبويب **Virtual Tendering Team**.
+2. تشغيلات هذه الفرصة تبدأ من دورة العرض.
+3. تبويب **Bid cycle** فيه كل الخطوات من المستندات حتى التقديم.
+4. **Type: Supply** ووقت آخر فحص للخطوات.
+
+**4. احفظ الملفات على الـ Storage Box.** افتح **Storage Box**.
+
+![Move to Storage Box](./tender-to-bid/img/manual-tender-04-move.jpg)
+
+1. تبويب **Storage Box**.
+2. اضغط **Move to Storage Box**: يُنشأ مجلد الفرصة على الـ Storage Box.
+
+![الـ Storage Box جاهز](./tender-to-bid/img/manual-tender-05-ready.jpg)
+
+1. **Switch complete**: ملفات الفرصة صارت على الـ Storage Box.
+2. **Upload** فوق لوحة الملفات يرفع إلى القائمة العامة.
+3. زر الرفع في قسم **Customer Documents**: استعمله لملفات المناقصة من العميل.
+
+**5. ارفع ملفات المناقصة.** ارفع الكراسة والمواصفات والشروط وجدول الكميات بزر الرفع في **Customer Documents**.
+
+![الملفات المرفوعة في 11 - Triage](./tender-to-bid/img/manual-tender-06-triage.jpg)
+
+1. كل ملف جديد يصل إلى **11 - Triage**.
+2. الملفات الأربعة بحجمها ووقتها.
+3. **Classify all Triage files with AI**. تظهر الملفات بعدها **Waiting for AI** إلى أن يقرأها كرون النظام (كل بضع
+   دقائق).
+
+**6. تأكد أين حفظها الذكاء الاصطناعي.** اضغط زر تحديث القائمة.
+
+![اقتراحات الذكاء الاصطناعي: 01 - Customer Documents، محفوظة](./tender-to-bid/img/manual-tender-07-filed.jpg)
+
+1. **Proposed folder**: كل ملف ذهب إلى **01 - Customer Documents** مع نسبة الثقة.
+2. **AI proposal: Filed**. حين تكون الموافقة Auto، يُحفظ الاقتراح المؤكد من غير شخص.
+3. زر التحديث.
+
+**7. مرحلة المستندات يكملها النظام.** ارجع إلى **Run ← Bid cycle**.
+
+![خطوات المستندات مكتملة، وسجل المستندات](./tender-to-bid/img/manual-tender-08-register.jpg)
+
+1. لكل ملف: سُجّل، وصُنّف (ذكاء اصطناعي)، وحُفظ: **Done**.
+2. **Tender document register**: أنشأه النظام.
+3. **Confirm the required documents were read**: في وضع Auto يعتمد النظام القراءات المطلوبة.
+
+![Coverage: كل القراءات المطلوبة معتمدة](./tender-to-bid/img/manual-tender-09-coverage.jpg)
+
+1. تبويب **Coverage**.
+2. كل القراءات الكاملة المطلوبة معتمدة: **complete**.
+3. المستندات حسب المجلد، وكل واحد مقروء بالكامل.
+
+**8. اقبل الملخص التنفيذي.** يكتب النظام الملخص التنفيذي ثم ينتظر شخصاً. صاحب العرض يفتح **Decisions**.
+
+![Decisions: قبول الملخص التنفيذي](./tender-to-bid/img/manual-tender-10-decision.jpg)
+
+1. تبويب **Decisions** وعدد القرارات المنتظرة.
+2. **Human acceptance** للملخص التنفيذي: يوقف المراحل التالية حتى يُقرَّر.
+3. اقرأ مخرج المرحلة ثم اختر **Release hold — continue**، أو **Provide input and re-run this stage** مع ملاحظة.
+4. اضغط **Submit decisions**.
+
 ## أسئلة شائعة
 
 **لماذا عُلّمت بعض المراحل كقديمة بعد تغيّر مستند؟**
