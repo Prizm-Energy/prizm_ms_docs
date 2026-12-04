@@ -1145,6 +1145,49 @@ On the TenderOps **Bid pack** tab, the offer is put together, approved and submi
    The receipt is kept with its hash and filed in the Dispatch layer. A pack is submitted once; a resubmission needs a
    new pack.
 
+### The bid cycle makes the offer files
+
+!!! note "Available after the next release"
+    TenderOps 2.103.0. After the update, an administrator runs **Upgrade Database** for TenderOps.
+
+When the bid cycle drafts a bid pack, it now makes the offer files itself and adds each one to its part:
+
+| Part | File the cycle makes | Role |
+|---|---|---|
+| Technical | The **technical proposal**: a PDF of the Proposal stage result | Technical proposal |
+| Commercial | The **priced BOQ**: an Excel file of the approved price revision, with each item, quantity, unit rate, amount and the total | Priced BOQ |
+| Legal | A copy of each **company bid document** that is switched on and still valid (see below) | The document's own role |
+
+- The files land in **11 - Triage** like any upload, and Document Control files them as usual. Their names end with
+  "- bc" and the source they were made from, for example *Technical proposal - OPP-262931 - bc a73400.pdf*.
+- While the pack is still a draft, the cycle keeps them current: a new proposal, a new approved price or a changed
+  company document makes a new file, and the old one leaves the pack.
+- Files you add yourself stay in the pack; the cycle never takes them out. Once the pack is frozen, nothing changes.
+- When a file cannot be made, the cycle does not invent one. The **What happened** column of *Build the bid pack* says
+  what it waits for, for example *legal: no valid company document in TenderOps settings*.
+
+When every part has its file, the cycle freezes the pack and sends its parts for approval, as before.
+
+### Keep the company's bid documents (administrators)
+
+!!! note "Available after the next release"
+    TenderOps 2.103.0.
+
+The legal part of every bid needs the same company files, such as the commercial registration and the company
+certificates. Keep them once in **Opportunities → Settings → TenderOps → Company bid documents**, and the bid cycle adds
+them to each new bid pack.
+
+1. Click **Add a company document**.
+2. Choose the **Role** from the roles of the legal part (for example Commercial registration), enter a **Title**, and the
+   **Valid until** date if the document expires.
+3. Attach the **File** (PDF, image, Word or Excel, up to 25 MB) and click **Save**.
+
+The list shows each file with its role, title, valid-until date and status (On, Off or Expired). Click the file name to
+download it. **Switch off** stops the cycle from using a file; a file is never deleted. After its valid-until date, a
+file shows **Expired** and the cycle no longer uses it, so add the renewed document before then.
+
+Only an administrator or a TenderOps settings manager sees this tab. Every change is written to the activity log.
+
 ### Manage the roles of bid documents (administrators)
 
 The **Role** list of the Add document window comes from **Opportunities → Settings → TenderOps → Bid document roles**.
