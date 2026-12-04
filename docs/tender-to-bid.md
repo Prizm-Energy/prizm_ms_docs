@@ -1568,6 +1568,27 @@ The prompt the AI uses is on **Opportunities → Settings → TenderOps → Prom
 file*). An administrator sets who approves in **Approvals → Policies**, document type **Document Control filing (AI
 proposals)**.
 
+#### Our own files go to the right folder
+
+!!! note "Available after the next release"
+    TenderOps 2.103.1 and Opportunities 2.67.10.
+
+- **Files the system makes are not sent to the AI.** The bid cycle's offer files go straight to their folder (the
+  technical proposal to `02 - Internal Technical`, the priced BOQ and the company documents to `03 - Internal
+  Commercial`) and the bid receipt to `05 - Dispatch`. Their proposal says *Made by the system*; send it for approval as
+  any proposal.
+- **Upload into a folder to tell the AI where a file belongs.** A file you upload into a folder section (for example
+  `02 - Internal Technical`) tells the AI that folder. A file you upload from the general list, `11 - Triage` or
+  `10 - Manual Review` tells it nothing, so the AI decides from the file itself. Before, such a file was taken for a
+  customer document, and our commercial registration was filed under `01 - Customer Documents`.
+- **Our company documents go to `03 - Internal Commercial`:** the commercial registration, Zakat, VAT and GOSI
+  certificates, chamber membership, power of attorney, company profile and signed declarations, and any registration or
+  certificate that names our company as the holder.
+
+After the update, an administrator publishes the new prompt text once: on **Opportunities → Settings → TenderOps →
+Prompts**, open *Document Control: classify a Triage file*, change the two sentences given in the TenderOps 2.103.1
+changelog, then **Save draft**, **Test** and **Publish**. An update never changes a prompt that is already published.
+
 ### Filter and open from the TenderOps lists
 
 Every TenderOps list (Documents, Issues, PRIZM Input, Activity Log, Tender Indexing, RAG register, Requirements, Where
