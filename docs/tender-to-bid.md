@@ -678,6 +678,31 @@ the bid pack); the cycle watches them. The cycle is checked every minute. The se
 TenderOps → Automation**: the two Auto/Manual settings above, and how many bid cycles and jobs one check handles
 (0 = no limit).
 
+### Run the bid cycle to the submission
+
+!!! note "Available after the next release"
+    TenderOps 2.102.0 and 2.102.1, Opportunities 2.67.8. After the update, an administrator runs **Upgrade Database**
+    for TenderOps.
+
+A Supply bid now goes through the whole bid cycle, from the tender files to the recorded submission, without stopping on
+the system's own checks. Tested locally on 4 Dec 2026 on one opportunity, from Submit QA to **Submission recorded**.
+
+- **Citation checks are one setting.** **Opportunities → Settings → TenderOps → AI review → Check citations in stage
+  results** covers both checks of a stage result: lines with a number, price, date or requirement that cite no tender
+  document, and required tender documents that are neither cited nor marked N/A. It is **Off** by default, so Submit QA
+  no longer fails on them and no longer drafts an IT ticket for a content gap.
+- **Redo only where it matters.** When a stage finishes, only the stages that use its result show **Redo**, directly or
+  through another stage. A new price no longer sends the legal review or the earlier stages back. A stage done again is
+  no longer shown as Redo.
+- **The bid cycle makes the RFQs.** On an opportunity with a bid cycle, the Pricing stage no longer runs its own RFQ
+  steps and raises no **Send RFQ to suppliers** hold point. The RFQs are made as drafts; nothing is sent without a person.
+- **Run now on a Redo step.** A step to redo whose Run setting is Off shows **Run now** once its inputs are ready again,
+  and its **Waiting for** column says the Run setting is Off.
+- **Your own files do not send the analysis back.** The files in a bid pack (the technical proposal, the priced BOQ,
+  the company documents) and the submission receipt are not read as a change to the tender, so uploading the offer and
+  recording the submission leave the analysis as it is. An offer file still in **11 - Triage** and not yet added to the
+  bid pack counts until you add it, so add your offer files to the pack soon after uploading them.
+
 ### Keep track of the tender documents
 
 Open the opportunity's **Virtual Tendering Team** tab, then **Documents**. It lists every document of
