@@ -1792,7 +1792,55 @@ need its UNSPSC class. Open the item in **Resource Manager** and click **Classif
 2. **Segment**, **Family**, **Class** and **Commodity** are filled from it (here 31411706 Mechanical seals).
 3. Click **Save**. The item gets its code (for example 31411706-001).
 
-**14. Then the price.** The **4. Pricing** stage of the bid cycle starts from the resource lines of the work packages:
+**14. The WBS and CBS from the AI.** Once the BOQ is approved, the AI proposes the bid's WBS (work packages) and CBS
+codes, and maps each BOQ line to a work package. It builds them from the BOQ, the tender breakdown, the technical
+solution, the scope and the requirements; the WBS already there is not given to it (Prizm Projects 1.207.2), so a
+changed BOQ never brings old items back. Open the opportunity's **WBS-CBS** tab.
+
+![Generate the WBS with AI](./tender-to-bid/img/boq-cycle-11-wbs-generate.jpg)
+
+1. The **WBS-CBS** tab of the opportunity.
+2. The state of the last AI proposal (Proposed, Applied).
+3. **Generate with AI** makes a new proposal; it takes about a minute and opens the proposal.
+
+![The proposal: check it before Apply](./tender-to-bid/img/boq-cycle-12-wbs-proposal.jpg)
+
+1. **WBS**, **CBS codes** and **BOQ mapping**: what will be written.
+2. **Checks**: the rules the proposal fails (it must be 0 to apply), and **History** of every edit.
+3. and 4. Branches the AI took from the tender documents (proposal submission, bank guarantee, quality compliance) are
+   not work to price: bid costs and guarantees are in the **00 Overheads and bid costs** branch, which the system adds
+   itself. Remove them after Apply (below).
+5. **Discard** the proposal, or **Apply** it.
+
+![The BOQ mapping: each line to its work package](./tender-to-bid/img/boq-cycle-13-wbs-map.jpg)
+
+1. The pencil edits a line's work packages and shares, one per line (for example `3.1 100`).
+2. Each BOQ line must go to the work package of the same item. Here the 180 mm seal had been mapped to the 95 mm
+   package; it now goes to **3.1**.
+3. The checks do not see a line mapped to the wrong package: read the mapping yourself.
+
+![Edit a work package](./tender-to-bid/img/boq-cycle-14-wbs-edit.jpg)
+
+1. The **Name** of the work package: add what tells it from the others (here the seal size, **180MM**).
+2. A **Note** says why; it is kept in **History**.
+3. **Save**.
+
+Then click **Apply** and confirm. The WBS, the CBS codes and the BOQ links are written together. Elements of the old
+WBS that the proposal does not have are removed, unless something uses them (they are kept and listed); the **00**
+branch is never removed.
+
+![Remove a branch in the WBS Builder, then Save WBS](./tender-to-bid/img/boq-cycle-15-wbs-remove.jpg)
+
+1. In **WBS → WBS Builder**, select the branch to remove (here **1 Proposal Submission**; its children go with it).
+2. **Remove**, and confirm. The row leaves the screen only.
+3. **Save WBS** writes the change. Leaving the page before saving brings the removed rows back.
+
+![The WBS saved: Rev. 2, the BOQ's four seals](./tender-to-bid/img/boq-cycle-16-wbs-saved.jpg)
+
+1. The WBS version goes up (**Rev. 2**).
+2. The number of elements: the **00** branch and one work package per BOQ item, with the BOQ quantity.
+
+**15. Then the price.** The **4. Pricing** stage of the bid cycle starts from the resource lines of the work packages:
 **Create the RFQs per package** groups the lines that need a supplier price into RFQ packages (as drafts in the RFQ
 module; nothing is sent), and the **Approved cost snapshot** is taken only when every resource line has a price
 (**WBS-CBS → Cost accounts → Checks**). Check the **Resources** of each work package first: each line must be one of
