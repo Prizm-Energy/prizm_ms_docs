@@ -1469,6 +1469,89 @@ wait*، تظهر بلغتك.
 3. اقرأ مخرج المرحلة ثم اختر **Release hold — continue**، أو **Provide input and re-run this stage** مع ملاحظة.
 4. اضغط **Submit decisions**.
 
+**9. أول BOQ يُقرأ من ملفات العميل.** بعد الملخص التنفيذي يقرأ النظام كل ملف من ملفات العميل إلى **مسودة BOQ** (TenderOps)،
+ملفًا ملفًا، وكل بند مرة واحدة مع الملفات التي جاء منها. عندما تُقرأ كل الملفات تصبح المسودة أول مراجعة للـ BOQ،
+**للمراجعة**. افتح تبويب **BOQ** في الفرصة، ثم **View** على الـ BOQ، ثم **Addendum files** لترى كيف قُرئ كل ملف.
+
+![Addendum files: ملف فشلت قراءته يُقرأ مرة أخرى](./tender-to-bid/img/boq-cycle-01-read-again.jpg)
+
+1. تبويب **Addendum files** في الـ BOQ.
+2. الملف الذي **فشلت** قراءته (هنا انتهت مهلة الـ AI على جزء من الملف) يعرض السبب. حتى يُقرأ لا تصبح المسودة هي الـ BOQ.
+3. **Read again** يقرؤه مرة أخرى إلى المسودة (Opportunities 2.67.14). الملف الذي ليس في المسودة يبقى عليه
+   **Read BOQ from this file**.
+
+**10. اعتمد مراجعة الـ BOQ.** المراجعة تنتظر في **Approvals → My Approvals** عند المعتمِد. المسؤول (administrator) يرى
+كل الاعتمادات المنتظرة ويستطيع أن يقرر بدل المعتمِد.
+
+![My Approvals: اعتمادات الجميع، كمسؤول](./tender-to-bid/img/boq-cycle-02-approvals.jpg)
+
+1. اختر **Everyone (as administrator)** لترى الاعتمادات المنتظرة عند أشخاص آخرين.
+2. طلب **Opportunity BOQ change from the tender** لمراجعة الـ BOQ هذه.
+3. **Seat**: الشخص الذي ينتظره الطلب.
+
+![اتخذ قرار تغيير الـ BOQ](./tender-to-bid/img/boq-cycle-03-decide.jpg)
+
+1. الطلب وحالته **Awaiting decision**.
+2. **Approver** هذه الخطوة.
+3. القرار بدل شخص آخر: يبقى الاعتماد باسمه وتُسجَّل أنت من قرّر.
+4. اضغط **Approve** وأكّد. تصبح المراجعة **Reviewed** وتستمر دورة العطاء.
+
+**11. تبويب الـ BOQ: القائمة، والـ BOQ بجانبها.** تبويب **BOQ** يعرض قائمة الـ BOQ وحدها (Opportunities 2.67.15).
+
+![قائمة الـ BOQ، و View يفتح الـ BOQ بجانبها](./tender-to-bid/img/boq-cycle-04-list-and-pane.jpg)
+
+1. **View** (أو كود الـ BOQ) يفتح الـ BOQ بجانب القائمة.
+2. تبويبات الـ BOQ: **Items** و **Revisions** و **Changes** و **Stale lines** و **Addendum files** و **Draft BOQ**.
+3. **Items**: كل سطر بكود العميل ووصفه ووحدته وكميته. عمود الكود هو كود العميل نفسه (من Opportunities 2.67.16 اسمه
+   **Client code**؛ و **Item code** هو كود صنف الشركة).
+4. اعرض الـ BOQ بالعرض الكامل، أو أغلقه.
+
+**12. طابِق كل سطر في الـ BOQ مع صنف شركة.** في **Run → Bid cycle** تنتظر خطوة **Map client items to company items or
+kits** شخصًا عندما يكون تشغيلها Off.
+
+![ابدأ خطوة المطابقة](./tender-to-bid/img/boq-cycle-05-map-run-now.jpg)
+
+1. **Waiting for a person**.
+2. **Run is Off: a person starts it**.
+3. اضغط **Run now** وأكّد. يفتح النظام مراجعة لكل سطر في **Resource Manager**.
+
+![لكل سطر مراجعته المفتوحة](./tender-to-bid/img/boq-cycle-06-open-review.jpg)
+
+1. تبويب **Items** في الـ BOQ.
+2. **Breakdown**: **Open review** يفتح مراجعة السطر في Resource Manager.
+
+![مراجعة تركيب سطر واحد](./tender-to-bid/img/boq-cycle-07-review.jpg)
+
+1. **Resolve as**: **Single item** (منتج واحد) أو **Kit with components**.
+2. **Operational item name** لصنف الشركة الجديد. اجعله يقول ما يميّز الصنف (في الميكانيكال سيل: نوعه ومقاسه).
+3. **Find existing item** يربط صنف شركة معتمدًا بدل إنشاء صنف جديد. استعمله فقط عندما يكون الصنف هو نفسه؛ الصنف المشابه
+   بمقاس آخر ليس هو نفسه.
+4. اضغط **Approve structure**.
+
+![صنف بنفس الاسم ينتظر من قبل](./tender-to-bid/img/boq-cycle-08-identical.jpg)
+
+1. اسم قصير، هو نفسه لسيلين مختلفين.
+2. المراجعة ترفضه: **An identical catalog item already exists**، وما زال ينتظر التصنيف.
+
+![الاسم مع المقاس، جاهز للاعتماد](./tender-to-bid/img/boq-cycle-09-renamed.jpg)
+
+1. الاسم الآن فيه المقاس (**SEAL SIZE : 68MM**)، فلا يكون الصنف هو نفسه الصنف الآخر.
+2. **Approve structure**.
+
+**13. صنّف كل صنف شركة جديد.** الصنف الجديد ينتظر **Pending classification**؛ وبنود الموارد والـ RFQ تحتاج تصنيفه في
+UNSPSC. افتح الصنف في **Resource Manager** واضغط **Classify**.
+
+![تصنيف الصنف: Manufacturing Components > Seals > Mechanical seals](./tender-to-bid/img/boq-cycle-10-classify.jpg)
+
+1. **Search all classifications**: اكتب المنتج، مثلًا *mechanical seal*، واختر الـ commodity.
+2. تمتلئ منه **Segment** و **Family** و **Class** و **Commodity** (هنا 31411706 Mechanical seals).
+3. اضغط **Save**. يأخذ الصنف كوده (مثلًا 31411706-001).
+
+**14. ثم السعر.** مرحلة **4. Pricing** في دورة العطاء تبدأ من بنود الموارد في حزم العمل: **Create the RFQs per package**
+تجمع البنود التي تحتاج سعر مورد في حزم RFQ (كمسودات في موديول الـ RFQ؛ لا يُرسل شيء)، و **Approved cost snapshot**
+لا تُؤخذ إلا عندما يكون لكل بند موارد سعر (**WBS-CBS → Cost accounts → Checks**). راجع **Resources** كل حزمة عمل أولًا:
+كل بند يجب أن يكون واحدًا من أصناف الشركة في الـ BOQ، بكمية الـ BOQ.
+
 ## أسئلة شائعة
 
 **لماذا عُلّمت بعض المراحل كقديمة بعد تغيّر مستند؟**

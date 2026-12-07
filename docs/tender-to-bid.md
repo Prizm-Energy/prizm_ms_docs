@@ -1711,6 +1711,93 @@ opens **Decisions**.
    note.
 4. Click **Submit decisions**.
 
+**9. The first BOQ is read from the customer's files.** After the executive summary, the system reads every customer
+file into a **draft BOQ** (TenderOps), one file at a time, with each item once and the files it comes from. When every
+file is read, the draft becomes the first BOQ revision, **to review**. Open the opportunity's **BOQ** tab, then
+**View** on the BOQ, then **Addendum files**, to see how each file was read.
+
+![Addendum files: a file whose read failed can be read again](./tender-to-bid/img/boq-cycle-01-read-again.jpg)
+
+1. The **Addendum files** tab of the BOQ.
+2. A file whose read **failed** (here an AI timeout on one part of the file) shows why. Until it is read, the draft
+   does not become the BOQ.
+3. **Read again** reads it again into the draft (Opportunities 2.67.14). A file that is not in the draft keeps
+   **Read BOQ from this file**.
+
+**10. Approve the BOQ revision.** The revision waits in **Approvals → My Approvals** for its approver. An administrator
+can see every waiting approval and decide for the approver.
+
+![My Approvals: everyone's approvals, as administrator](./tender-to-bid/img/boq-cycle-02-approvals.jpg)
+
+1. Choose **Everyone (as administrator)** to see the approvals waiting on other people.
+2. The **Opportunity BOQ change from the tender** request of this BOQ revision.
+3. **Seat**: the person it waits for.
+
+![Decide the BOQ change](./tender-to-bid/img/boq-cycle-03-decide.jpg)
+
+1. The request and its state, **Awaiting decision**.
+2. The **Approver** of this step.
+3. Deciding for someone else: the approval stays in their name and you are recorded as the person who decided.
+4. Click **Approve** and confirm. The revision becomes **Reviewed** and the bid cycle goes on.
+
+**11. The BOQ tab: the list, and the BOQ beside it.** The **BOQ** tab shows the BOQ list alone (Opportunities 2.67.15).
+
+![The BOQ list, and View opening the BOQ beside it](./tender-to-bid/img/boq-cycle-04-list-and-pane.jpg)
+
+1. **View** (or the BOQ code) opens the BOQ beside the list.
+2. The BOQ's tabs: **Items**, **Revisions**, **Changes**, **Stale lines**, **Addendum files** and **Draft BOQ**.
+3. **Items**: each line with the customer's code, its description, unit and quantity. The code column is the
+   customer's own code (from Opportunities 2.67.16 it is named **Client code**; **Item code** is the company's).
+4. Show the BOQ at full width, or close it.
+
+**12. Map each BOQ line to a company item.** On **Run → Bid cycle**, the step **Map client items to company items or
+kits** waits for a person when its run is Off.
+
+![Start the mapping step](./tender-to-bid/img/boq-cycle-05-map-run-now.jpg)
+
+1. **Waiting for a person**.
+2. **Run is Off: a person starts it**.
+3. Click **Run now** and confirm. The system opens one review in **Resource Manager** for each line.
+
+![Each line has its review open](./tender-to-bid/img/boq-cycle-06-open-review.jpg)
+
+1. The **Items** tab of the BOQ.
+2. **Breakdown**: **Open review** opens the line's review in Resource Manager.
+
+![The composition review of one line](./tender-to-bid/img/boq-cycle-07-review.jpg)
+
+1. **Resolve as**: a **Single item** (one product) or a **Kit with components**.
+2. The **Operational item name** of the new company item. Make it say what makes the item different (for a seal: its
+   type and size).
+3. **Find existing item** links an approved company item instead of making a new one. Use it only when the item is
+   the same; a similar item of another size is not.
+4. Click **Approve structure**.
+
+![An item with the same name already waits](./tender-to-bid/img/boq-cycle-08-identical.jpg)
+
+1. A short name, the same for two different seals.
+2. The review refuses it: **An identical catalog item already exists**, still pending classification.
+
+![The name with the size, ready for approval](./tender-to-bid/img/boq-cycle-09-renamed.jpg)
+
+1. The name now carries the size (**SEAL SIZE : 68MM**), so the item is not the same as the other one.
+2. **Approve structure**.
+
+**13. Classify each new company item.** A new item waits **Pending classification**; the resource lines and the RFQ
+need its UNSPSC class. Open the item in **Resource Manager** and click **Classify**.
+
+![Classify the item: Manufacturing Components > Seals > Mechanical seals](./tender-to-bid/img/boq-cycle-10-classify.jpg)
+
+1. **Search all classifications**: type the product, for example *mechanical seal*, and pick the commodity.
+2. **Segment**, **Family**, **Class** and **Commodity** are filled from it (here 31411706 Mechanical seals).
+3. Click **Save**. The item gets its code (for example 31411706-001).
+
+**14. Then the price.** The **4. Pricing** stage of the bid cycle starts from the resource lines of the work packages:
+**Create the RFQs per package** groups the lines that need a supplier price into RFQ packages (as drafts in the RFQ
+module; nothing is sent), and the **Approved cost snapshot** is taken only when every resource line has a price
+(**WBS-CBS → Cost accounts → Checks**). Check the **Resources** of each work package first: each line must be one of
+the BOQ's company items, with the BOQ quantity.
+
 ## Frequently asked questions
 
 **Why are some stages marked out of date after a document changed?**
