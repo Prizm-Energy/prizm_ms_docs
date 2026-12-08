@@ -1610,8 +1610,24 @@ PKG-02 Seals، صدرت كـ d-RFQ-2612192). النظام لا يرسل شيئً
 اقتراح WBS أحدث من الذكاء الاصطناعي ينتظر بحالة **Proposed** لا يوقف الدورة: الـ WBS المطبَّق يبقى هو الذي تستخدمه
 الخطوات (Opportunities 2.68.1).
 
-**18. ثم السعر.** الخطوة التالية **RFQ module: quotations and the selected supplier** تنتظر عروض أسعار الـ RFQ والمورد
-المختار. و **Approved cost snapshot** لا تُؤخذ إلا عندما يكون لكل بند موارد سعر (**WBS-CBS → Cost accounts → Checks**).
+**18. عرض المورد والفائز.** عندما يرد المورد على الـ RFQ افتحه في موديول الـ RFQ:
+
+1. **Email Threads → Check Replies** يجلب الرد؛ و **Extract Now** يقرأ عرض السعر المرفق (Excel أو PDF).
+2. **Proposals → Item Mapping & Normalization → Propose normalization** يربط كل بند للمورد ببند الـ RFQ.
+3. افتح صفحة **Needs Review** للعرض؛ إن ظهر "0 of 4 RFQ lines matched" اضغط **Remap items** أولًا ثم **Confirm**.
+4. في **Decision matrix**: أدخل **Commercial terms** من العرض (أساس التسليم، نسبة الدفعة المقدمة، أسابيع التسليم)، ثم
+   **Generate comparison** واختر الفائز لكل صنف.
+
+لا تضغط **Track Award**: أمر الشراء ليس جزءًا من العطاء. تصبح خطوة **RFQ module: quotations and the selected supplier**
+في دورة العطاء Done (في OPP-262869: 4 اختيارات فائز، 101,050 درهم).
+
+**19. لقطة التكلفة.** **WBS-CBS → Cost accounts** تعرض تكلفة كل حزمة عمل من الأسعار الفائزة (**failed checks: 0**).
+اضغط **Take snapshot**؛ فتصبح خطوة **Approved cost snapshot** منجزة (اضغط Run now على الخطوة إن لم تراجع دورة العطاء بعد).
+
+**20. بناء السعر ثم الهامش.** **Run now** على **Build the price (freight, customs, warranty, overheads)** يشغّل مرحلة
+التسعير. إن فشلت مرحلة بعطل تقني ينتظر التشغيل في **Decisions**: بعد أن يصلحه الـ IT أجب **Fault fixed — re-run the stage**.
+يُقبل **Margin decision** عندما تُقبل مرحلة التسعير: بأن يحرر شخص نقطة التوقف الخاصة بها، أو تلقائيًا إن لم تكن لها نقطة
+توقف (TenderOps 2.105.1). نسبة الهامش تُدخل في الخطوة التالية **Price revision** (**WBS-CBS → Pricing → Draft price revision**).
 
 ## أسئلة شائعة
 

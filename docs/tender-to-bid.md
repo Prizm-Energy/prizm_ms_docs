@@ -1858,9 +1858,27 @@ a supplier by the system: the buyer opens the RFQ in the RFQ module, adds the su
 A newer AI WBS proposal that waits as **Proposed** does not stop the cycle: the WBS that was applied stays the one the
 steps use (Opportunities 2.68.1).
 
-**18. Then the price.** The next step, **RFQ module: quotations and the selected supplier**, waits for the RFQ's
-quotations and the chosen supplier. The **Approved cost snapshot** is taken only when every resource line has a price
-(**WBS-CBS → Cost accounts → Checks**).
+**18. The supplier's quotation and the winner.** When the supplier replies to the RFQ, open it in the RFQ module:
+
+1. **Email Threads → Check Replies** brings in the reply; **Extract Now** reads the attached quotation (Excel or PDF).
+2. **Proposals → Item Mapping & Normalization → Propose normalization** pairs each supplier line with its RFQ line.
+3. Open the quotation's **Needs Review** page; if it says "0 of 4 RFQ lines matched", press **Remap items** first, then
+   **Confirm**.
+4. **Decision matrix**: enter the **Commercial terms** from the quotation (delivery basis, advance %, delivery weeks), then
+   **Generate comparison** and choose the winner of each item.
+
+Do not press **Track Award**: the purchase order is not part of the bid. The bid cycle step **RFQ module: quotations and
+the selected supplier** becomes Done (on OPP-262869: 4 winner selections, AED 101,050).
+
+**19. The cost snapshot.** **WBS-CBS → Cost accounts** shows the cost of each work package from the winning prices
+(**failed checks: 0**). Press **Take snapshot**; the step **Approved cost snapshot** then becomes Done (Run now on the
+step if the bid cycle has not looked again yet).
+
+**20. Build the price, then the margin.** **Run now** on **Build the price (freight, customs, warranty, overheads)** runs
+the Pricing stage. If a stage fails on a technical fault, the run waits on **Decisions**: once IT has fixed it, answer
+**Fault fixed — re-run the stage**. The **Margin decision** is accepted when the Pricing stage is accepted: by a person
+releasing its hold point, or by itself when the stage has no hold point (TenderOps 2.105.1). The margin % is entered in
+the next step, **Price revision** (**WBS-CBS → Pricing → Draft price revision**).
 
 ## Frequently asked questions
 
