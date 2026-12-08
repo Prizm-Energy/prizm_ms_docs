@@ -1840,11 +1840,27 @@ branch is never removed.
 1. The WBS version goes up (**Rev. 2**).
 2. The number of elements: the **00** branch and one work package per BOQ item, with the BOQ quantity.
 
-**15. Then the price.** The **4. Pricing** stage of the bid cycle starts from the resource lines of the work packages:
-**Create the RFQs per package** groups the lines that need a supplier price into RFQ packages (as drafts in the RFQ
-module; nothing is sent), and the **Approved cost snapshot** is taken only when every resource line has a price
-(**WBS-CBS → Cost accounts → Checks**). Check the **Resources** of each work package first: each line must be one of
-the BOQ's company items, with the BOQ quantity.
+**15. The resource lines from the BOQ.** Once the WBS is applied, each BOQ line's company item goes under its work
+package as a **resource line**, with the BOQ quantity, the item's unit, type and CBS code. No line is typed by hand: open
+a work package's **Resources** only to check it. A line a person added is never changed.
+
+**16. Only the bid's tools on the WBS-CBS tab.** In an opportunity the **WBS-CBS** tab shows **WBS Builder**, **Flat
+View**, **Work Packages** and **WBS Dictionary** only (Prizm Projects 1.209.0). The project tools (activities, Primavera,
+Gantt, EVM, progress, payment applications, baselines, calendars, procurement and the schedule checks) belong to a project
+and are hidden here; they stay on a project's own WBS page.
+
+**17. The RFQs per package, made by the system.** In **4. Pricing**, the step **Create the RFQs per package (RFQ
+module)** groups the resource lines that need a supplier price into RFQ packages (**WBS-CBS → RFQ packages**) and makes
+each package's RFQ through the RFQ module's own services, as a **draft**. The step is **System** and shows the RFQ
+number when it is done (on OPP-262869: **RFQ 192**, package PKG-02 Seals, issued as d-RFQ-2612192). Nothing is sent to
+a supplier by the system: the buyer opens the RFQ in the RFQ module, adds the suppliers and sends it.
+
+A newer AI WBS proposal that waits as **Proposed** does not stop the cycle: the WBS that was applied stays the one the
+steps use (Opportunities 2.68.1).
+
+**18. Then the price.** The next step, **RFQ module: quotations and the selected supplier**, waits for the RFQ's
+quotations and the chosen supplier. The **Approved cost snapshot** is taken only when every resource line has a price
+(**WBS-CBS → Cost accounts → Checks**).
 
 ## Frequently asked questions
 
