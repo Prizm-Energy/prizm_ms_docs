@@ -1626,8 +1626,9 @@ PKG-02 Seals، صدرت كـ d-RFQ-2612192). النظام لا يرسل شيئً
 
 **20. بناء السعر ثم الهامش.** **Run now** على **Build the price (freight, customs, warranty, overheads)** يشغّل مرحلة
 التسعير. إن فشلت مرحلة بعطل تقني ينتظر التشغيل في **Decisions**: بعد أن يصلحه الـ IT أجب **Fault fixed — re-run the stage**.
-يُقبل **Margin decision** عندما تُقبل مرحلة التسعير: بأن يحرر شخص نقطة التوقف الخاصة بها، أو تلقائيًا إن لم تكن لها نقطة
-توقف (TenderOps 2.105.1). نسبة الهامش تُدخل في الخطوة التالية **Price revision** (**WBS-CBS → Pricing → Draft price revision**).
+**Margin decision** ينتظر شخصاً دائماً (TenderOps 2.106.0، Opportunities 2.70.0): بعد مرحلة التسعير يرفع قراراً في **Decisions**
+باسم **Accept the price build-up and margin (bid cycle)**. راجع بناء السعر ثم حرّره؛ لا يوجد إعداد أو preset يلغي ذلك.
+نسبة الهامش تُدخل في الخطوة التالية **Price revision** (**WBS-CBS → Pricing → Draft price revision**).
 
 ## أسئلة شائعة
 

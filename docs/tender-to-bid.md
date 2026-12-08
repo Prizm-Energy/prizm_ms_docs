@@ -1876,8 +1876,9 @@ step if the bid cycle has not looked again yet).
 
 **20. Build the price, then the margin.** **Run now** on **Build the price (freight, customs, warranty, overheads)** runs
 the Pricing stage. If a stage fails on a technical fault, the run waits on **Decisions**: once IT has fixed it, answer
-**Fault fixed — re-run the stage**. The **Margin decision** is accepted when the Pricing stage is accepted: by a person
-releasing its hold point, or by itself when the stage has no hold point (TenderOps 2.105.1). The margin % is entered in
+**Fault fixed — re-run the stage**. The **Margin decision** always waits for a person (TenderOps 2.106.0, Opportunities
+2.70.0): after the Pricing stage it raises a decision on **Decisions**, **Accept the price build-up and margin (bid
+cycle)**. Review the price build-up, then release it; no setting or preset turns this off. The margin % is entered in
 the next step, **Price revision** (**WBS-CBS → Pricing → Draft price revision**).
 
 ## Frequently asked questions

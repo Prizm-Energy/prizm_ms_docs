@@ -266,7 +266,22 @@ Clicking **Convert**:
 - Creates a linked Opportunity record
 - Updates tender status
 - Prevents duplicate conversions
-- After conversion, a link to the opportunity is shown
+- After conversion, the page opens the new opportunity
+
+### The RFQ file of the water authorities (Tenders 2.121.0)
+
+For a **Supply** job of the **Saline Water Conversion Corporation** or the **Saudi Water Authority**, the tab asks for the
+tender's **RFQ PDF** (**Upload PDF**). Before converting, the system reads it and checks it against the tender:
+
+1. **Reading.** The AI reads the file (the AI Gateway prompt **Tenders: read the RFQ of a tender to convert**): its text,
+   or the file itself when it is a scanned copy. When the AI cannot be used, the RFQ number is read with a pattern.
+2. **The RFQ number must be the tender's.** A file of another tender, or one whose number cannot be read, is refused:
+   the message shows a table with the field, the tender's value, the file's value and why.
+3. **Other differences ask you to confirm.** When the issuing entity or the closing date (more than a day apart) differs,
+   the tab lists the differences with **Convert anyway**. Check them; converting anyway is recorded in the activity log.
+4. Every answer stays on the page: a refusal never reloads it, and the Convert button cannot be pressed twice.
+
+Other tenders convert as before, without a file.
 
 ## 9. Attachments Tab
 
