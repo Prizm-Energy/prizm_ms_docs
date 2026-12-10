@@ -118,8 +118,13 @@ This happens once per control and opportunity; after that, holds look normal.
 | **Escalation** | The virtual team could not close all gaps itself, for example claims without a source. | Provide missing input — re-run stage · Waive gaps and continue with documented risk · Hold pursuit pending clarification |
 | **Send this fault to IT?** | A stage failed on a technical fault and the system drafted a support ticket. | Send this ticket to IT · Not a technical fault — send to the stage owner · Keep the run on hold |
 | **Technical fault — IT** | The support ticket was sent, or could not be sent. For IT. | Fault fixed — re-run the stage · Not a technical fault — send to the stage owner · Keep the run on hold |
+| **Source lane: switch to Storage Box?** | A run is refused because its SharePoint copy cannot be verified. | Switch to Storage Box and retry · Keep on hold |
 
 **Who can answer:** the person the decision is assigned to, and any administrator.
+
+Choosing **Switch to Storage Box and retry** (live on production since 10 December 2026) copies the opportunity's
+customer files to the Storage Box, each checked against its SHA-256 fingerprint, and the run goes on from there;
+SharePoint itself is not changed.
 
 ## Where bids wait
 
@@ -659,6 +664,11 @@ fails does not stop the others:
 - the document register is made again when files arrive or change;
 - once every file is filed, the required full reads are signed off as the automation account when **Coverage sign-off** is
   **Auto**; on **Manual** a person signs them off on the coverage tree.
+- each file shows once in the bid cycle: a copy filed out of **11 - Triage** into its folder is no longer listed as a
+  second file (live on production since 10 December 2026).
+
+The bid cycle's own notes about the resource lines, and the word **Refused**, show in the reader's language, Arabic or
+English (live on production since 10 December 2026).
 
 To start the Documents steps on a new opportunity:
 1. Open **Virtual Tendering Team → Storage Box**. A new opportunity is still on SharePoint: select **Move to Storage Box**
@@ -702,6 +712,12 @@ the system's own checks. Tested locally on 4 Dec 2026 on one opportunity, from S
   the company documents) and the submission receipt are not read as a change to the tender, so uploading the offer and
   recording the submission leave the analysis as it is. An offer file still in **11 - Triage** and not yet added to the
   bid pack counts until you add it, so add your offer files to the pack soon after uploading them.
+- **The pricing steps run on their own, for every opportunity** (live on production since 10 December 2026). A step
+  that fails is tried again every 5 minutes, up to 6 times; both numbers are in **Opportunities → Settings → TenderOps
+  → Automation**. The step's **What happened** column shows when it will try next, or that it has stopped trying.
+- **Past prices are made again on their own** when they go out of date (live on production since 10 December 2026),
+  and with them the price, the offer and the quality check. Each new **Past prices** run asks the commercial manager's
+  decision again.
 
 ### Keep track of the tender documents
 
@@ -897,6 +913,10 @@ The cost and the price of the bid are built on the opportunity's **WBS-CBS** tab
    - **Auto** (the default): the system applies an automatic proposal on its own when none of its checks failed. A
      proposal with a failed check, or one asked for by a person, waits for you.
    - **Manual**: you review every proposal, change what is wrong and apply it.
+
+   The AI is told that a work package is the work a BOQ line pays for, so tender requirements no longer come back as
+   work packages of their own (live on production since 10 December 2026). A WBS proposal that stays **Running** for
+   more than 30 minutes is closed as failed, and the bid cycle asks the AI again.
 2. **Resources.** On **Resources**, each work package gets its lines: labour, material, plant or subcontract, each with
    a quantity and a rate. Material comes only from approved catalogue items. The rate can come from the latest valid
    winning quotation of that item. For material lines with no valid price:
@@ -951,6 +971,17 @@ an hour. You do not have to add the lines by hand.
    Review**.
 4. **Lines.** Once its item is approved, the need becomes a line on **Resources** (source: catalogue). The line is then
    priced like any catalogue line: from the item's latest valid winning quotation, or through an **RFQ package**.
+
+The bid cycle uses a company item only once it is approved in Resource Manager: formatted, its classification
+confirmed, kept as a company item, with an expense category that gives it a resource type (a supply item needs a
+Material category, for example **MATERIAL - MAIN**; a company-equipment category does not give one) (live on
+production since 10 December 2026). A BOQ line waiting on an item that was not yet approved is written as a line once
+the item is approved in Resource Manager — approving it there makes the step run again on its own. For example, an
+opportunity for the supply of a diesel generator: once its item was cleaned, classified and approved in Resource
+Manager, the cycle wrote the resource line and created the RFQ as a draft, not sent.
+
+When a newer WBS is applied, **Propose the resource lines** shows **Redo** and runs again for the new work packages
+(live on production since 10 December 2026).
 
 **Settings** (Opportunities → Settings → TenderOps → AI):
 
@@ -1377,6 +1408,13 @@ it after the Documents steps, and the hourly BOQ pass does it too.
 
 - Each customer file is read by the AI against the draft so far. A **new** item is added. An item already in the draft
   is not added again: the file is added to its **Customer files**.
+- An item's whole text and its specifications are kept, not cut at 300 characters (live on production since
+  10 December 2026): a long text shows its start as the item's name and the whole text as its description.
+- A ZIP among the customer's files is opened and read: each PDF, Word, Excel, HTML or text file inside it is read as
+  if it had been uploaded on its own (live on production since 10 December 2026). A scan, a drawing, and a ZIP inside
+  a ZIP are still skipped. The ZIP itself stays as one file in the opportunity's files.
+- An item with no unit and no client code is marked **To check** (live on production since 10 December 2026); the BOQ
+  revision it is in is never accepted automatically, and waits for a person in **Approvals**.
 - When two files disagree about an item (another quantity or unit), or a file leaves it unclear, the item keeps its
   first value and is marked **Files disagree** or **Unclear** under **To check**. An **RFI draft** asks the customer,
   one per item, on the **RFIs** tab. Review it and send it yourself; nothing is sent on its own.
@@ -1459,6 +1497,9 @@ tabs, each holding one topic. The tabs wrap onto a second line on a narrow scree
 | **Settings** | One tab, a sub-tab per topic: Stage settings, Configurations, Evidence, PRIZM Input, Consulto, Document index and Prompts (TenderOps 2.61.0; before it, VTO settings and Settings were two tabs). |
 
 A reload or a shared link keeps the open tab.
+
+The search box at the top of the Opportunities list no longer finds deleted opportunities (live on production since
+10 December 2026).
 
 ### Choose the model of each analysis stage
 
