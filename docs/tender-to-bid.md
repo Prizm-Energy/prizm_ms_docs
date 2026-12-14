@@ -630,7 +630,8 @@ settings* can change the stage owners; everyone else sees them.
 ### Follow the bid cycle
 
 Every **Supply** opportunity converted from a tender has a **bid cycle**: the steps of the bid, from the conversion of the
-tender to the submission, and where each one stands (Opportunities 2.60.0, TenderOps 2.86.0). Install and Supply & Install
+tender to the submission, and where each one stands (Opportunities 2.60.0, TenderOps 2.86.0). A Supply opportunity created
+by hand gets one too, the first time someone selects **Run Opportunity** (see *Start the bid cycle with Run* below). Install and Supply & Install
 opportunities have no bid cycle for now (Opportunities 2.61.0). Open the
 opportunity, then **Virtual Tendering Team → Run → Bid cycle**. (**Run** now has two tabs inside it: **Run**, the run as
 before, and **Bid cycle**.)
@@ -687,6 +688,60 @@ The other steps are still done where they are done today (the stage tabs, Approv
 the bid pack); the cycle watches them. The cycle is checked every minute. The settings are in **Opportunities → Settings →
 TenderOps → Automation**: the two Auto/Manual settings above, and how many bid cycles and jobs one check handles
 (0 = no limit).
+
+### Start the bid cycle with Run
+
+*Live on production since 14 December 2026 (TenderOps 2.128.0).*
+
+A Supply opportunity created by hand, not converted from a tender, has no bid cycle at first. To start it:
+
+1. Open the opportunity, then **Virtual Tendering Team**.
+2. Select **Run Opportunity**.
+
+The bid cycle starts and the page opens **Run → Bid cycle**. From there the steps run in their order, as for a converted
+tender: upload the client's files to **11 - Triage** and the Documents steps begin. **Run Opportunity** stays clickable
+even while the document checks are still pending, because the bid cycle waits for its own inputs.
+
+An opportunity that already has a bid cycle, or whose job type includes installation, runs as before.
+
+### Pause and resume a bid cycle
+
+*Live on production since 14 December 2026 (Opportunities 2.86.0, TenderOps 2.129.0).*
+
+Pause a bid cycle when nothing should run on it for a while, for example to stop AI use until you have checked a result.
+
+1. Open the opportunity, then **Virtual Tendering Team → Run → Bid cycle**.
+2. Type the reason in the field next to **Pause**. The reason is required.
+3. Select **Pause**.
+
+A yellow banner shows who paused the bid cycle, when, and why. While it is paused:
+
+- no step of the system runs, and the steps that would run say **The bid cycle is paused** in **Waiting for**;
+- **Run now** is refused;
+- no AI stage of the opportunity runs: its waiting AI jobs go back to the queue and make no AI call.
+
+What was already done stays as it is. To go on, select **Resume**. The bid cycle continues from where it stopped on its
+next check, within a minute.
+
+Pausing and resuming is open to administrators and to staff who may change the TenderOps settings, the same as **Run now**.
+Each pause and resume is written to the Activity Log.
+
+### An open decision holds its stage
+
+*Live on production since 14 December 2026 (Opportunities 2.86.0).*
+
+While a decision or approval on a stage is waiting in **Decisions** (for example *Accept benchmarks* on Past prices), the
+bid cycle does not move past that stage. The steps that make or accept that stage, and every step that comes after them,
+wait. Their **Waiting for** column says **A decision on this stage is open**, with the stage, and **Run now** is refused on
+them.
+
+Steps on other branches go on: the documents, the BOQ and the items keep moving. Answer the decision in **Decisions** and
+the held steps continue on the next check.
+
+**The analysis is no longer redone for nothing.** When the list of the client's files on SharePoint is refreshed, the
+analysis results used to be marked as out of date even if no file changed, so the analysis ran again (and asked the
+benchmark decision again) each time a run ended. Now the analysis is redone only when a client file was really added,
+removed or replaced.
 
 ### Run the bid cycle to the submission
 
