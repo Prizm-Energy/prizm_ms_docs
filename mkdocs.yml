@@ -45,6 +45,7 @@ plugins:
             Prizm Reports: تقارير بريزم
             Report Designer: مصمم التقارير
             Tasks: المهام
+            Staff Offboarding: إنهاء خدمة الموظف
             About: حول
 
 nav:
@@ -65,4 +66,5 @@ nav:
   - Prizm Reports: prizm-reports.md
   - Report Designer: report-designer.md
   - Tasks: tasks.md
+  - Staff Offboarding: staff-offboarding.md
   - About: about.md
